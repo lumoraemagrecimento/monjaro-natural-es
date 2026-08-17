@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocolo Monjaro Natural 🌿</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">🌿 Monjaro Natural</div>
+      <p class="header-sub">El protocolo 100% natural para adelgazar</p>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="perfil">👤 Perfil</button>
+    <button class="tab-btn" data-tab="cardapio">🥗 Plan</button>
+    <button class="tab-btn" data-tab="treinos">💪 Ejercicios</button>
+    <button class="tab-btn" data-tab="progresso">📊 Progreso</button>
+    <button class="tab-btn" data-tab="receitas">🌿 Recetas</button>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- =================== ABA PERFIL =================== -->
+    <section class="tab-section active" id="tab-perfil">
+      <div class="section-header">
+        <h2>👤 Mi Perfil & Metas</h2>
+        <p>Completa tus datos para calcular tus metas personalizadas</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📝 Tus Datos</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="nome" placeholder="Tu nombre completo" />
+          </div>
+          <div class="form-group">
+            <label>Edad (años)</label>
+            <input type="number" id="idade" placeholder="Ej: 32" min="10" max="100" />
+          </div>
+          <div class="form-group">
+            <label>Sexo</label>
+            <select id="sexo">
+              <option value="">Selecciona</option>
+              <option value="M">Masculino</option>
+              <option value="F">Femenino</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Altura (cm)</label>
+            <input type="number" id="altura" placeholder="Ej: 165" min="100" max="220" />
+          </div>
+          <div class="form-group">
+            <label>Peso Actual (kg)</label>
+            <input type="number" id="peso" placeholder="Ej: 78" min="30" max="300" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>Peso Deseado (kg)</label>
+            <input type="number" id="pesoMeta" placeholder="Ej: 65" min="30" max="300" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>Nivel de Actividad</label>
+            <select id="atividade">
+              <option value="1.2">Sedentario (sin ejercicio)</option>
+              <option value="1.375">Leve (1-3x/semana)</option>
+              <option value="1.55" selected>Moderado (3-5x/semana)</option>
+              <option value="1.725">Intenso (6-7x/semana)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Plazo (semanas)</label>
+            <input type="number" id="prazo" placeholder="Ej: 12" min="4" max="52" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="calcularPerfil()">⚡ Calcular Mis Metas</button>
+      </div>
+
+      <div class="results-grid" id="resultados" style="display:none">
+        <div class="result-card imc">
+          <div class="result-icon">⚖️</div>
+          <div class="result-label">IMC</div>
+          <div class="result-value" id="res-imc">—</div>
+          <div class="result-badge" id="res-imc-class">—</div>
+        </div>
+        <div class="result-card calorias">
+          <div class="result-icon">🔥</div>
+          <div class="result-label">Calorías p/ Adelgazar</div>
+          <div class="result-value" id="res-cal">—</div>
+          <div class="result-badge">kcal/día</div>
+        </div>
+        <div class="result-card meta">
+          <div class="result-icon">🎯</div>
+          <div class="result-label">Peso a Perder</div>
+          <div class="result-value" id="res-perder">—</div>
+          <div class="result-badge">kg</div>
+        </div>
+        <div class="result-card tmb">
+          <div class="result-icon">💡</div>
+          <div class="result-label">Tasa Metabólica Base</div>
+          <div class="result-value" id="res-tmb">—</div>
+          <div class="result-badge">kcal/día</div>
+        </div>
+      </div>
+
+      <div class="tip-box" id="dica-perfil" style="display:none">
+        <span class="tip-icon">💬</span>
+        <span id="dica-texto"></span>
+      </div>
+    </section>
+
+    <!-- =================== ABA PLAN ALIMENTARIO =================== -->
+    <section class="tab-section" id="tab-cardapio">
+      <div class="section-header">
+        <h2>🥗 Plan Alimentario Semanal</h2>
+        <p>7 días de comidas con alimentos que aceleran el metabolismo naturalmente</p>
+      </div>
+
+      <div class="day-selector">
+        <button class="day-btn active" data-day="0">LUN</button>
+        <button class="day-btn" data-day="1">MAR</button>
+        <button class="day-btn" data-day="2">MIÉ</button>
+        <button class="day-btn" data-day="3">JUE</button>
+        <button class="day-btn" data-day="4">VIE</button>
+        <button class="day-btn" data-day="5">SÁB</button>
+        <button class="day-btn" data-day="6">DOM</button>
+      </div>
+
+      <div id="cardapio-content"></div>
+
+      <div class="tip-box">
+        <span class="tip-icon">💡</span>
+        <strong>Reglas de oro:</strong> Bebe 2L de agua/día · No omitas el desayuno · Cena antes de las 20h · Mastica despacio
+      </div>
+    </section>
+
+    <!-- =================== ABA EJERCICIOS =================== -->
+    <section class="tab-section" id="tab-treinos">
+      <div class="section-header">
+        <h2>💪 Plan de Ejercicios</h2>
+        <p>Sin gimnasio · En casa · Para cualquier nivel</p>
+      </div>
+
+      <div class="week-selector">
+        <button class="week-btn active" data-week="0">Semana 1-2<br><small>Principiante</small></button>
+        <button class="week-btn" data-week="1">Semana 3-4<br><small>Intermedio</small></button>
+      </div>
+
+      <div id="treinos-content"></div>
+    </section>
+
+    <!-- =================== ABA PROGRESO =================== -->
+    <section class="tab-section" id="tab-progresso">
+      <div class="section-header">
+        <h2>📊 Mi Progreso</h2>
+        <p>Registra tu peso todos los lunes por la mañana, en ayunas</p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">➕ Registrar Peso</h3>
+        <div class="registro-form">
+          <div class="form-group">
+            <label>Semana</label>
+            <input type="number" id="reg-semana" min="1" max="20" placeholder="Ej: 1" />
+          </div>
+          <div class="form-group">
+            <label>Peso (kg)</label>
+            <input type="number" id="reg-peso" step="0.1" placeholder="Ej: 78.5" />
+          </div>
+          <div class="form-group">
+            <label>Cintura (cm) — opcional</label>
+            <input type="number" id="reg-cintura" step="0.5" placeholder="Ej: 88" />
+          </div>
+          <button class="btn-primary" onclick="registrarPeso()">💾 Guardar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📈 Evolución de Peso</h3>
+        <canvas id="grafico-peso" height="120"></canvas>
+      </div>
+
+      <div class="card" id="tabela-progresso-card">
+        <h3 class="card-title">📋 Historial</h3>
+        <div id="tabela-progresso"></div>
+      </div>
+
+      <div class="conquistas" id="conquistas-box" style="display:none">
+        <h3>🏆 Tus Logros</h3>
+        <div id="conquistas-list"></div>
+      </div>
+    </section>
+
+    <!-- =================== ABA RECETAS =================== -->
+    <section class="tab-section" id="tab-receitas">
+      <div class="section-header">
+        <h2>🌿 Recetas Naturales</h2>
+        <p>Shots, tés y combos que suprimen el apetito — los secretos del Monjaro Natural</p>
+      </div>
+
+      <div id="receitas-content"></div>
+
+      <div class="card">
+        <h3 class="card-title">🔥 Alimentos Termogénicos — Úsalos Todos los Días</h3>
+        <div id="termogenicos-content"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>🌿 Protocolo Monjaro Natural · Material educativo · Consulta a un nutricionista</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

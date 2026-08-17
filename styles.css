@@ -1,0 +1,900 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --verde-escuro:  #0f5132;
+  --verde-medio:   #198754;
+  --verde-claro:   #d1e7dd;
+  --verde-btn:     #25a244;
+  --verde-hover:   #1a7f33;
+  --amarelo:       #fff3cd;
+  --amarelo-txt:   #856404;
+  --laranja:       #fd7e14;
+  --vermelho:      #dc3545;
+  --azul:          #0d6efd;
+  --roxo:          #6f42c1;
+  --cinza-escuro:  #212529;
+  --cinza-medio:   #6c757d;
+  --cinza-claro:   #f8f9fa;
+  --branco:        #ffffff;
+  --sombra:        0 4px 20px rgba(0,0,0,0.08);
+  --sombra-hover:  0 8px 30px rgba(0,0,0,0.15);
+  --radius:        14px;
+  --radius-sm:     8px;
+  --transition:    all 0.25s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f4f0;
+  color: var(--cinza-escuro);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
+  color: white;
+  padding: 28px 20px 24px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(15,81,50,0.4);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.header-sub {
+  font-size: 0.82rem;
+  opacity: 0.85;
+  margin-top: 3px;
+}
+
+/* ============================================
+   TAB NAV
+   ============================================ */
+.tab-nav {
+  display: flex;
+  overflow-x: auto;
+  background: var(--branco);
+  border-bottom: 2px solid var(--verde-claro);
+  position: sticky;
+  top: 86px;
+  z-index: 99;
+  box-shadow: var(--sombra);
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex: 0 0 auto;
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  color: var(--cinza-medio);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab-btn:hover {
+  color: var(--verde-medio);
+  background: var(--verde-claro);
+}
+
+.tab-btn.active {
+  color: var(--verde-escuro);
+  border-bottom-color: var(--verde-medio);
+  background: #eaf5ee;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+.main-content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ============================================
+   TAB SECTIONS
+   ============================================ */
+.tab-section { display: none; }
+.tab-section.active { display: block; animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   SECTION HEADER
+   ============================================ */
+.section-header {
+  margin-bottom: 20px;
+}
+.section-header h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--verde-escuro);
+}
+.section-header p {
+  color: var(--cinza-medio);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+  background: var(--branco);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--sombra);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--verde-claro);
+}
+
+/* ============================================
+   FORM
+   ============================================ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 500px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cinza-medio);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #dee2e6;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  background: var(--cinza-claro);
+  color: var(--cinza-escuro);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--verde-medio);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(25,135,84,0.12);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--verde-btn), var(--verde-hover));
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  letter-spacing: 0.3px;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(25,135,84,0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-small {
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-danger {
+  background: #ffe5e8;
+  color: var(--vermelho);
+}
+.btn-danger:hover { background: var(--vermelho); color: white; }
+
+/* ============================================
+   RESULT CARDS
+   ============================================ */
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 480px) {
+  .results-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.result-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--sombra);
+  border-top: 4px solid var(--verde-medio);
+  transition: var(--transition);
+}
+.result-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-hover); }
+.result-card.imc   { border-top-color: var(--azul); }
+.result-card.calorias { border-top-color: var(--laranja); }
+.result-card.meta  { border-top-color: var(--verde-btn); }
+.result-card.tmb   { border-top-color: var(--roxo); }
+
+.result-icon { font-size: 1.8rem; margin-bottom: 6px; }
+.result-label { font-size: 0.75rem; color: var(--cinza-medio); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.result-value { font-size: 1.9rem; font-weight: 800; color: var(--cinza-escuro); margin: 4px 0; }
+.result-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+/* ============================================
+   TIP BOX
+   ============================================ */
+.tip-box {
+  background: var(--amarelo);
+  border: 1px solid #ffc107;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  color: var(--amarelo-txt);
+  margin-bottom: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+/* ============================================
+   DAY SELECTOR (Cardápio)
+   ============================================ */
+.day-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.day-selector::-webkit-scrollbar { display: none; }
+
+.day-btn {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border-radius: 30px;
+  border: 2px solid var(--verde-claro);
+  background: white;
+  color: var(--cinza-medio);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.day-btn:hover { border-color: var(--verde-medio); color: var(--verde-medio); }
+.day-btn.active {
+  background: var(--verde-medio);
+  border-color: var(--verde-medio);
+  color: white;
+}
+
+/* ============================================
+   REFEIÇÃO CARD
+   ============================================ */
+.refeicao-card {
+  background: white;
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.refeicao-header {
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refeicao-header.cafe    { background: linear-gradient(90deg, #f39c12, #f1c40f); }
+.refeicao-header.almoco  { background: linear-gradient(90deg, var(--verde-medio), #52c278); }
+.refeicao-header.lanche  { background: linear-gradient(90deg, var(--laranja), #ffba57); }
+.refeicao-header.jantar  { background: linear-gradient(90deg, #2c3e50, #4a6fa5); }
+
+.refeicao-items { padding: 14px 18px; }
+
+.refeicao-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.9rem;
+}
+.refeicao-item:last-child { border-bottom: none; }
+.refeicao-item::before {
+  content: '•';
+  color: var(--verde-medio);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   WEEK SELECTOR (Treinos)
+   ============================================ */
+.week-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.week-btn {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--verde-claro);
+  background: white;
+  color: var(--cinza-medio);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  line-height: 1.4;
+}
+.week-btn small { font-weight: 400; opacity: 0.8; }
+.week-btn:hover { border-color: var(--verde-medio); color: var(--verde-medio); }
+.week-btn.active {
+  background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+  color: white;
+}
+
+/* ============================================
+   TREINO CARD
+   ============================================ */
+.treino-card {
+  background: white;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.treino-card.feito { opacity: 0.6; }
+
+.treino-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  cursor: pointer;
+}
+
+.treino-dia {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  min-width: 44px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.treino-info { flex: 1; }
+.treino-nome { font-weight: 700; font-size: 0.95rem; color: var(--cinza-escuro); }
+.treino-detalhe { font-size: 0.8rem; color: var(--cinza-medio); margin-top: 2px; }
+
+.treino-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--verde-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  background: white;
+}
+.treino-check.checked {
+  background: var(--verde-medio);
+  border-color: var(--verde-medio);
+  color: white;
+}
+
+/* ============================================
+   GUIA EXERCÍCIOS
+   ============================================ */
+.exercicio-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.88rem;
+}
+.exercicio-item:last-child { border-bottom: none; }
+.exercicio-nome { font-weight: 700; color: var(--verde-escuro); }
+.exercicio-exec { color: var(--cinza-medio); font-size: 0.82rem; }
+.exercicio-serie {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .exercicio-item { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   PROGRESSO
+   ============================================ */
+.registro-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+@media (max-width: 500px) {
+  .registro-form { grid-template-columns: 1fr 1fr; }
+}
+
+.progresso-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.progresso-table th {
+  background: var(--verde-escuro);
+  color: white;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.progresso-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.progresso-table tr:nth-child(even) td { background: var(--cinza-claro); }
+.progresso-table tr:hover td { background: var(--verde-claro); }
+
+.badge-perda {
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.badge-positivo { background: #d1e7dd; color: var(--verde-escuro); }
+.badge-neutro   { background: #e2e3e5; color: #495057; }
+
+.conquistas {
+  background: linear-gradient(135deg, #fff3cd, #ffeeba);
+  border: 1px solid #ffc107;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.conquistas h3 { color: var(--amarelo-txt); margin-bottom: 12px; font-size: 1rem; }
+.conquista-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--amarelo-txt);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.conquista-item:last-child { border-bottom: none; }
+
+/* ============================================
+   RECEITAS
+   ============================================ */
+.receita-card {
+  background: white;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.receita-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-hover); }
+
+.receita-header {
+  padding: 14px 18px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.receita-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media (max-width: 500px) {
+  .receita-body { grid-template-columns: 1fr; }
+}
+
+.receita-ingredientes,
+.receita-preparo {
+  padding: 16px 18px;
+  font-size: 0.88rem;
+  border-right: 1px solid #f0f0f0;
+}
+.receita-preparo { border-right: none; }
+
+.receita-ingredientes h4,
+.receita-preparo h4 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cinza-medio);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.receita-ingredientes ul {
+  list-style: none;
+  padding: 0;
+}
+.receita-ingredientes ul li {
+  padding: 4px 0;
+  border-bottom: 1px solid #f8f8f8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.receita-ingredientes ul li::before {
+  content: '🌿';
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.receita-beneficio {
+  background: var(--amarelo);
+  padding: 12px 18px;
+  font-size: 0.85rem;
+  color: var(--amarelo-txt);
+  border-top: 1px solid #ffc107;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================
+   TERMOGÊNICOS TABLE
+   ============================================ */
+.termogenico-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.termogenico-item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 10px;
+  padding: 12px;
+  background: var(--cinza-claro);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--verde-medio);
+  font-size: 0.88rem;
+  transition: var(--transition);
+}
+.termogenico-item:hover { background: var(--verde-claro); }
+.termogenico-nome { font-weight: 700; color: var(--verde-escuro); }
+.termogenico-desc { color: var(--cinza-medio); }
+
+@media (max-width: 480px) {
+  .termogenico-item { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: var(--verde-escuro);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   SCROLLBAR CUSTOMIZADA
+   ============================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--verde-claro); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--verde-medio); }
+
+/* ============================================
+   TOAST NOTIFICATION
+   ============================================ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--verde-escuro);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--cinza-medio);
+}
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+.empty-state p { font-size: 0.9rem; }
+
+/* ============================================
+   ACCORDION DE TREINOS
+   ============================================ */
+.treino-header {
+  cursor: pointer;
+  user-select: none;
+}
+.treino-header:hover { background: var(--cinza-claro); }
+
+.acordeon-seta {
+  font-size: 0.85rem;
+  color: var(--cinza-medio);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+  padding: 0 4px;
+}
+.acordeon-seta.aberto { transform: rotate(180deg); color: var(--verde-medio); }
+
+.acordeon-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  border-top: 0px solid var(--verde-claro);
+}
+.acordeon-body.aberto {
+  max-height: 900px;
+  border-top: 2px solid var(--verde-claro);
+}
+
+.acordeon-dica {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--amarelo);
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--amarelo-txt);
+  border-bottom: 1px solid #ffc10720;
+}
+
+.acordeon-lista { padding: 14px 18px 0; }
+
+.acordeon-exercicio {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.acordeon-exercicio:last-child { border-bottom: none; }
+
+.acordeon-ex-nome {
+  font-weight: 700;
+  color: var(--verde-escuro);
+  font-size: 0.92rem;
+  margin-bottom: 3px;
+}
+.acordeon-ex-exec {
+  font-size: 0.85rem;
+  color: var(--cinza-medio);
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.acordeon-footer {
+  padding: 14px 18px 16px;
+}
+
+.btn-concluir {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--verde-claro);
+  background: white;
+  color: var(--verde-escuro);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+.btn-concluir:hover {
+  background: var(--verde-claro);
+  border-color: var(--verde-medio);
+}
+.btn-concluir.concluido {
+  background: var(--verde-claro);
+  border-color: var(--verde-medio);
+  color: var(--verde-escuro);
+}
+
+/* ============================================
+   STREAK / CONTADOR DE TREINOS
+   ============================================ */
+.streak-painel {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 18px;
+  box-shadow: var(--sombra);
+  gap: 8px;
+}
+
+.streak-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.streak-numero {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.streak-label {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.streak-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.25);
+  flex-shrink: 0;
+}
+
+/* Badge de contagem no header do treino */
+.treino-contador-badge {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 20px;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.treino-contador-badge.ativo {
+  background: var(--verde-medio);
+  color: white;
+}
+
+/* Histórico de datas dentro do accordion */
+.historico-datas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px 2px;
+  border-top: 1px solid var(--verde-claro);
+}
+
+.historico-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cinza-medio);
+  margin-right: 2px;
+}
+
+.historico-data {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.historico-mais {
+  font-size: 0.75rem;
+  color: var(--cinza-medio);
+  font-style: italic;
+}
